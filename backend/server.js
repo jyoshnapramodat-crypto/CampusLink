@@ -8,7 +8,6 @@ const path       = require('path');
 const app = express();
 const PORT = process.env.PORT || 5000;
 
-console.log("MONGO_URI =", process.env.MONGO_URI ? "LOADED" : "MISSING");
 console.log("PORT =", PORT);
 
 app.use(cors({ origin: '*' }));
