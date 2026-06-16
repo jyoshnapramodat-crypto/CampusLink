@@ -34,6 +34,25 @@ https://campuslink-improved.onrender.com
 
 ---
 
+# 📸 Screenshots
+
+### Landing Page
+
+![Landing](screenshots/landing.png)
+
+### Student Dashboard
+
+![Student](screenshots/student-dashboard.png)
+
+### Recruiter Dashboard
+
+![Recruiter](screenshots/recruiter-dashboard.png)
+
+### Head Dashboard
+
+![head](screenshots/head-dashboard.png)
+---
+
 # 🛠️ Tech Stack
 
 ## Frontend
