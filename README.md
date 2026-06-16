@@ -1,283 +1,408 @@
 # CampusLink — Campus Placement Interface
-### Complete Setup Guide & Run Commands
+
+A full-stack campus placement management platform connecting **students, recruiters, and placement administrators** through a centralized system.
+
+CampusLink simplifies placement activities by providing job posting, applications, tracking, recruitment workflow management, and placement analytics.
 
 ---
 
-## What's New in This Version
+# 🌐 Live Demo
 
-| Feature | Description |
-|---|---|
-| 🖼️ **Background Slideshow** | Company office photos fade in/out on the landing page |
-| 📰 **News Ticker** | Scrolling placement updates on landing + all dashboards after login |
-| 🔗 **Anchor Navigation** | All sidebar links use `href="#page"` — no scroll-based navigation |
-| 🔄 **Round Result Buttons** | Recruiter can click **Pass** or **Fail** per round; student sees it instantly |
-| 📊 **Live Accept/Reject Counts** | Head dashboard topbar always shows current selected/rejected totals |
-| 🗑️ **Delete Job** | Recruiter can delete their own job postings |
-| ♻️ **Auto-Refresh Head** | Head analytics refresh every 10 seconds automatically |
+Production URL:
+
+https://campuslink-improved.onrender.com
+
+> Deployed using Render Web Service + MongoDB Atlas.
 
 ---
 
-## Project Structure
+# ✨ Features
+
+| Feature                        | Description                                            |
+| ------------------------------ | ------------------------------------------------------ |
+| 🔐 Authentication              | Secure registration and login using JWT authentication |
+| 👨‍🎓 Student Dashboard        | View jobs, apply, and track application progress       |
+| 🏢 Recruiter Dashboard         | Create jobs, manage applicants, update rounds          |
+| 👨‍💼 Placement Head Dashboard | Monitor placement analytics and student statistics     |
+| 📢 Notifications               | Real-time application status notifications             |
+| 📊 Application Tracking        | Track student progress through recruitment rounds      |
+| ✅ Round Result System          | Recruiters can mark candidates as Pass/Fail            |
+| 📈 Analytics Dashboard         | Live selected/rejected candidate statistics            |
+| 🗑️ Job Management             | Recruiters can create and delete job postings          |
+| 📰 News Updates                | Placement updates through dashboard ticker             |
+| 🖼️ Landing Experience         | Background slideshow and modern UI components          |
+
+---
+
+# 🛠️ Tech Stack
+
+## Frontend
+
+* HTML5
+* CSS3
+* JavaScript
+* Responsive UI Design
+
+## Backend
+
+* Node.js
+* Express.js
+* JWT Authentication
+* Multer File Handling
+
+## Database
+
+* MongoDB Atlas
+* Mongoose ODM
+
+## Deployment
+
+* Render Web Service
+* MongoDB Atlas
+
+---
+
+# 📁 Project Structure
 
 ```
-campuslink/
+CampusLink/
+
 ├── frontend/
-│   ├── index.html        ← Landing page (slideshow + ticker + anchor nav)
-│   ├── student.html      ← Student dashboard (ticker + round progress view)
-│   ├── recruiter.html    ← Recruiter dashboard (ticker + round result buttons)
-│   ├── head.html         ← Head dashboard (live counters + auto-refresh)
-│   ├── styles.css        ← All styles (includes new components)
-│   └── script.js         ← All JS logic
 │
-└── backend/
-    ├── server.js
-    ├── package.json
-    ├── .env.example      ← Copy to .env and fill in
-    ├── models/
-    │   ├── User.js
-    │   ├── Job.js
-    │   ├── Application.js
-    │   └── Notification.js
-    ├── routes/
-    │   ├── auth.js
-    │   ├── jobs.js
-    │   ├── applications.js
-    │   └── notifications.js
-    ├── middleware/
-    │   └── auth.js
-    └── uploads/          ← Resume files saved here (auto-created)
+│   ├── index.html
+│   ├── student.html
+│   ├── recruiter.html
+│   ├── head.html
+│   ├── styles.css
+│   └── script.js
+│
+
+├── backend/
+│
+│   ├── server.js
+│   ├── package.json
+│   ├── .env.example
+│
+│   ├── models/
+│   │   ├── User.js
+│   │   ├── Job.js
+│   │   ├── Application.js
+│   │   └── Notification.js
+│
+│   ├── routes/
+│   │   ├── auth.js
+│   │   ├── jobs.js
+│   │   ├── applications.js
+│   │   └── notifications.js
+│
+│   ├── middleware/
+│   │   └── auth.js
+│
+│   └── uploads/
+│       └── Uploaded files directory
+│
+├── render.yaml
+├── README.md
+└── .gitignore
 ```
 
 ---
 
-## OPTION A — Run Frontend Only (No Backend, Uses localStorage)
+# 🚀 Running Locally
 
-> The frontend works completely standalone with localStorage.
-> This is the quickest way to try it out.
+## Prerequisites
 
-### Step 1 — Open in browser
+Install:
 
-Just open `frontend/index.html` directly in your browser, **OR** use a simple local server:
+* Node.js v18+
+* MongoDB Atlas account
+
+Check Node:
 
 ```bash
-# Option 1: Python (built-in, no install needed)
-cd frontend
-python3 -m http.server 3000
-# Visit: http://localhost:3000
-
-# Option 2: Node live-server
-npx live-server frontend --port=3000
-# Visit: http://localhost:3000
-
-# Option 3: VS Code
-# Install "Live Server" extension → Right-click index.html → Open with Live Server
+node --version
 ```
-
-That's it. Register, login, and use all features. Data saves to browser localStorage.
 
 ---
 
-## OPTION B — Run With Real Backend (MongoDB + Express)
+# Backend Setup
 
-### Prerequisites
-
-Install these before starting:
+Navigate:
 
 ```bash
-# 1. Node.js v18 or higher
-# Download from: https://nodejs.org
-node --version   # Should show v18+
-
-# 2. MongoDB Atlas (free cloud database)
-# Sign up at: https://cloud.mongodb.com
-# Create a free M0 cluster → Connect → Get connection string
+cd backend
 ```
 
----
-
-### Step 1 — Set up MongoDB Atlas
-
-1. Go to https://cloud.mongodb.com → Sign Up (free)
-2. Create a new project → Build a Database → Free tier (M0)
-3. Choose a region close to you → Create
-4. Create a database user: username + password (save these)
-5. Network Access → Add IP Address → Allow from anywhere (`0.0.0.0/0`)
-6. Click **Connect** → **Connect your application** → Copy the connection string
-   - It looks like: `mongodb+srv://username:password@cluster0.xxxxx.mongodb.net/`
-
----
-
-### Step 2 — Configure environment
+Install dependencies:
 
 ```bash
-cd campuslink/backend
-
-# Copy the example env file
-cp .env.example .env
-```
-
-Open `.env` and fill in your values:
-
-```
-PORT=5000
-MONGO_URI=mongodb+srv://YOUR_USERNAME:YOUR_PASSWORD@cluster0.xxxxx.mongodb.net/campuslink?retryWrites=true&w=majority
-JWT_SECRET=any_long_random_string_you_make_up_here_123!@#
-```
-
-> ⚠️ Replace `YOUR_USERNAME` and `YOUR_PASSWORD` with the database user credentials from Step 1.
-
----
-
-### Step 3 — Install dependencies
-
-```bash
-cd campuslink/backend
 npm install
 ```
 
-This installs: express, mongoose, bcryptjs, jsonwebtoken, cors, dotenv, multer, nodemon.
+---
+
+## Environment Configuration
+
+Create `.env`:
+
+```bash
+cp .env.example .env
+```
+
+Update:
+
+```
+PORT=5000
+
+MONGO_URI=your_mongodb_atlas_connection_string
+
+JWT_SECRET=your_secure_random_secret
+```
 
 ---
 
-### Step 4 — Start the backend server
+# Start Backend
+
+Development:
 
 ```bash
-# Development mode (auto-restarts on file changes)
 npm run dev
+```
 
-# OR Production mode
+Production:
+
+```bash
 npm start
 ```
 
-You should see:
+Expected:
+
 ```
-✅  MongoDB connected
-🚀  CampusLink running at http://localhost:5000
+✅ MongoDB connected
+🚀 CampusLink running at http://localhost:5000
 ```
 
 ---
 
-### Step 5 — Open the app
+# Open Application
 
-The backend also serves the frontend files.
+Visit:
 
 ```
 http://localhost:5000
 ```
 
-Or open `frontend/index.html` directly — it still works with localStorage.
+The Express server serves both:
+
+* Backend APIs
+* Frontend files
 
 ---
 
-## API Endpoints Reference
+# 🚀 Deployment
 
-| Method | Endpoint | Description | Auth Required |
-|--------|----------|-------------|---------------|
-| `POST` | `/api/auth/register` | Register new user | No |
-| `POST` | `/api/auth/login` | Login → returns JWT token | No |
-| `POST` | `/api/auth/reset-password` | Reset password | No |
-| `GET`  | `/api/auth/me` | Get current user profile | Yes |
-| `PATCH`| `/api/auth/me` | Update profile | Yes |
-| `GET`  | `/api/auth/students` | List all students | Yes (head only) |
-| `GET`  | `/api/jobs` | List all jobs | No |
-| `GET`  | `/api/jobs/:id` | Get single job | No |
-| `POST` | `/api/jobs` | Post new job | Yes (recruiter) |
-| `PATCH`| `/api/jobs/:id` | Update job | Yes (recruiter/head) |
-| `DELETE`| `/api/jobs/:id` | Delete job | Yes (recruiter/head) |
-| `GET`  | `/api/applications` | List applications (role-filtered) | Yes |
-| `POST` | `/api/applications` | Apply to job | Yes (student) |
-| `PATCH`| `/api/applications/:id/status` | Update status | Yes (recruiter) |
-| `PATCH`| `/api/applications/:id/round-result` | Mark round pass/fail | Yes (recruiter) |
-| `GET`  | `/api/applications/analytics/summary` | Get counts summary | Yes (head) |
-| `GET`  | `/api/notifications` | Get user notifications | Yes |
-| `PATCH`| `/api/notifications/read-all` | Mark all notifications read | Yes |
-| `PATCH`| `/api/notifications/:id/read` | Mark one notification read | Yes |
+## Architecture
 
----
-
-## How the Round Result System Works
-
-### Recruiter side:
-1. A student applies → status is **Applied**
-2. Recruiter clicks **"Start Review →"** → status becomes **In Progress**
-3. For each round, recruiter sees the current round name and two buttons:
-   - **✓ Pass** — student moves to next round
-   - **✗ Fail** — student is rejected, application closed
-4. When student passes the **final round** → automatically marked **Selected ✅**
-
-### Student side:
-- In the Applications page, each application shows a **Round Progress** bar
-- Green dots = rounds passed, red dots = failed, highlighted dot = current round
-- Notifications are sent automatically at each round result
-
-### Head side:
-- The topbar always shows live **Selected** and **Rejected** counts
-- The analytics panel refreshes every 10 seconds automatically
-- The Students table shows per-student accepted/rejected counts
-
----
-
-## Deploying Online (Optional — Free)
-
-| Service | What for | Cost |
-|---------|----------|------|
-| **Railway.app** | Node.js backend | Free tier |
-| **Render.com** | Node.js backend | Free tier |
-| **MongoDB Atlas** | Database | Free M0 |
-| **Netlify / Vercel** | Frontend HTML files | Free |
-
-### Deploy to Railway:
-```bash
-# 1. Push backend folder to GitHub
-# 2. Go to railway.app → New Project → Deploy from GitHub
-# 3. Select your repo
-# 4. Go to Variables tab → Add:
-#    PORT=5000
-#    MONGO_URI=your_atlas_uri
-#    JWT_SECRET=your_secret
-# 5. Railway auto-deploys — copy your URL (e.g. campuslink.up.railway.app)
-# 6. Done! Share that URL with everyone.
+```
+User Browser
+       |
+       |
+Render Web Service
+       |
+       |
+Express + Node.js
+       |
+       |
+--------------------
+|                  |
+Frontend          API
+HTML/CSS/JS       Routes
+       |
+       |
+MongoDB Atlas
 ```
 
 ---
 
-## Common Issues
+# Render Configuration
 
-**"Cannot find module" error:**
+Build Command:
+
 ```bash
-cd campuslink/backend
+cd backend && npm install
+```
+
+Start Command:
+
+```bash
+cd backend && npm start
+```
+
+Environment Variables:
+
+```
+PORT=5000
+
+MONGO_URI=your_mongodb_atlas_uri
+
+JWT_SECRET=your_secret_key
+```
+
+---
+
+# API Documentation
+
+## Authentication
+
+| Method | Endpoint             | Description    |
+| ------ | -------------------- | -------------- |
+| POST   | `/api/auth/register` | Register user  |
+| POST   | `/api/auth/login`    | Login user     |
+| GET    | `/api/auth/me`       | Get profile    |
+| PATCH  | `/api/auth/me`       | Update profile |
+
+---
+
+## Jobs
+
+| Method | Endpoint        | Description     |
+| ------ | --------------- | --------------- |
+| GET    | `/api/jobs`     | Get all jobs    |
+| GET    | `/api/jobs/:id` | Get job details |
+| POST   | `/api/jobs`     | Create job      |
+| PATCH  | `/api/jobs/:id` | Update job      |
+| DELETE | `/api/jobs/:id` | Delete job      |
+
+---
+
+## Applications
+
+| Method | Endpoint                             | Description         |
+| ------ | ------------------------------------ | ------------------- |
+| GET    | `/api/applications`                  | View applications   |
+| POST   | `/api/applications`                  | Apply for job       |
+| PATCH  | `/api/applications/:id/status`       | Update status       |
+| PATCH  | `/api/applications/:id/round-result` | Update round result |
+
+---
+
+## Notifications
+
+| Method | Endpoint                      | Description       |
+| ------ | ----------------------------- | ----------------- |
+| GET    | `/api/notifications`          | Get notifications |
+| PATCH  | `/api/notifications/read-all` | Mark all read     |
+| PATCH  | `/api/notifications/:id/read` | Mark one read     |
+
+---
+
+# 🔄 Recruitment Workflow
+
+## Recruiter Flow
+
+1. Recruiter creates job posting
+2. Students apply
+3. Recruiter reviews applications
+4. Candidates move through rounds
+5. Pass/Fail decisions update automatically
+
+---
+
+## Student Flow
+
+1. Register account
+2. Browse jobs
+3. Apply
+4. Track application progress
+5. Receive notifications
+
+---
+
+## Placement Head Flow
+
+1. Monitor students
+2. View selected/rejected counts
+3. Track placement analytics
+
+---
+
+# ✅ Testing Report
+
+| Feature             | Status                             |
+| ------------------- | ---------------------------------- |
+| Landing Page        | ✅ Working                          |
+| Registration        | ✅ Working                          |
+| Login               | ✅ Working                          |
+| MongoDB Connection  | ✅ Working                          |
+| Job Listing         | ✅ Working                          |
+| Job Application     | ✅ Working                          |
+| Recruiter Workflow  | ✅ Working                          |
+| Placement Analytics | ✅ Working                          |
+| Render Deployment   | ✅ Working                          |
+| Job Image Upload    | ⚠️ Needs cloud storage improvement |
+
+---
+
+# ⚠️ Known Issues
+
+## Job Image Upload
+
+Image upload works in local development but requires external cloud storage for production environments.
+
+Recommended improvements:
+
+* Cloudinary
+* AWS S3
+* Firebase Storage
+
+Current placement workflow remains functional.
+
+---
+
+# 🔒 Security Notes
+
+* `.env` files are excluded from GitHub
+* Database credentials are stored using environment variables
+* JWT secrets should be changed for production use
+
+---
+
+# Future Improvements
+
+* Cloud file storage integration
+* Email notifications
+* Advanced analytics dashboard
+* Resume AI screening
+* Role-based admin permissions
+* Mobile application
+
+---
+
+# Quick Commands
+
+## Install
+
+```bash
+cd backend
 npm install
 ```
 
-**MongoDB connection failed:**
-- Check your `.env` file has the correct MONGO_URI
-- Make sure your Atlas cluster has network access set to `0.0.0.0/0`
-- Check the username/password in the connection string
+## Run
 
-**Port already in use:**
 ```bash
-# Change PORT in .env to 5001 or any free port
-PORT=5001
+npm start
 ```
 
-**Frontend shows blank page:**
-- Make sure you're using a local server (not opening HTML files directly via `file://`)
-- Use `python3 -m http.server 3000` or VS Code Live Server
-
----
-
-## Quick Start (TL;DR)
+## Development
 
 ```bash
-# Frontend only (no backend needed):
-cd campuslink/frontend
-python3 -m http.server 3000
-# Open http://localhost:3000
-
-# With backend:
-cd campuslink/backend
-cp .env.example .env          # Fill in MONGO_URI and JWT_SECRET
-npm install
 npm run dev
-# Open http://localhost:5000
 ```
+
+---
+
+# Author
+
+CampusLink Development Team
+
+Built as a full-stack campus placement management platform.
