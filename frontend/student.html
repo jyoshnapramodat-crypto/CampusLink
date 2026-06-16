@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Student Dashboard — CampusLink</title>
+  <link rel="stylesheet" href="styles.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body class="dashboard-body" id="studentDashBody">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <span class="brand-icon">🎓</span>
+      <span class="brand-text">Campus<span class="accent">Link</span></span>
+      <button class="sidebar-close" onclick="toggleSidebar()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="sidebar-profile">
+      <div class="avatar" id="sideAvatar">JS</div>
+      <div class="sidebar-user-info">
+        <div class="sidebar-username" id="sideUsername">Loading...</div>
+        <div class="sidebar-role-badge">Student</div>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="#overview" class="snav-item active" data-page="overview" onclick="showPage('overview',this)">
+        <i class="fas fa-home"></i><span>Overview</span>
+      </a>
+      <a href="#jobs" class="snav-item" data-page="jobs" onclick="showPage('jobs',this)">
+        <i class="fas fa-briefcase"></i><span>Job Board</span>
+        <span class="nav-badge" id="jobCountBadge">0</span>
+      </a>
+      <a href="#applications" class="snav-item" data-page="applications" onclick="showPage('applications',this)">
+        <i class="fas fa-file-alt"></i><span>Applications</span>
+        <span class="nav-badge" id="appCountBadge">0</span>
+      </a>
+      <a href="#notifications" class="snav-item" data-page="notifications" onclick="showPage('notifications',this)">
+        <i class="fas fa-bell"></i><span>Notifications</span>
+        <span class="nav-badge notif-badge" id="notifBadge">0</span>
+      </a>
+      <a href="#profile" class="snav-item" data-page="profile" onclick="showPage('profile',this)">
+        <i class="fas fa-user-circle"></i><span>My Profile</span>
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <button class="theme-toggle sidebar-theme" id="dashThemeToggle"><i class="fas fa-moon"></i></button>
+      <button class="logout-btn" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+    </div>
+  </aside>
+
+  <div class="main-wrapper" id="mainWrapper">
+    <!-- LIVE NEWS TICKER -->
+    <div class="dash-ticker" id="dashTicker">
+      <span class="ticker-label"><i class="fas fa-broadcast-tower"></i> UPDATES</span>
+      <div class="ticker-track" id="dashTickerTrack">
+        <span class="ticker-item">Loading latest updates...</span>
+      </div>
+    </div>
+
+    <header class="topbar" style="top:36px">
+      <button class="menu-btn" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+      <div class="topbar-title" id="topbarTitle">Overview</div>
+      <div class="topbar-right">
+        <div class="notif-btn" onclick="showPage('notifications',document.querySelector('[data-page=notifications]'))">
+          <i class="fas fa-bell"></i>
+          <span class="notif-dot" id="notifDot" style="display:none"></span>
+        </div>
+        <div class="topbar-avatar" id="topAvatar">JS</div>
+      </div>
+    </header>
+
+    <!-- OVERVIEW -->
+    <section class="page active" id="page-overview">
+      <div class="page-inner">
+        <div class="welcome-banner">
+          <div>
+            <h1 class="welcome-title">Good day, <span id="welcomeName">Student</span>! 👋</h1>
+            <p class="welcome-sub">Here's what's happening with your placement journey today.</p>
+          </div>
+          <div class="welcome-img">🚀</div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card" style="--sc:#FFB7C5"><div class="sc-icon">📋</div><div class="sc-data"><div class="sc-num" id="ov_totalApps">0</div><div class="sc-label">Applications</div></div></div>
+          <div class="stat-card" style="--sc:#B5E8F5"><div class="sc-icon">⏳</div><div class="sc-data"><div class="sc-num" id="ov_inProgress">0</div><div class="sc-label">In Progress</div></div></div>
+          <div class="stat-card" style="--sc:#C8F5C0"><div class="sc-icon">✅</div><div class="sc-data"><div class="sc-num" id="ov_selected">0</div><div class="sc-label">Selected</div></div></div>
+          <div class="stat-card" style="--sc:#E5D4F5"><div class="sc-icon">🎯</div><div class="sc-data"><div class="sc-num" id="ov_matched">0</div><div class="sc-label">Jobs Matched</div></div></div>
+        </div>
+
+        <div class="section-block">
+          <div class="sb-header">
+            <h2>🎯 Recommended for You</h2>
+            <a href="#jobs" class="see-all" onclick="showPage('jobs',document.querySelector('[data-page=jobs]'))">See all jobs →</a>
+          </div>
+          <div class="jobs-scroll" id="ov_recommendedJobs"><div class="loading-shimmer"></div></div>
+        </div>
+
+        <div class="section-block">
+          <div class="sb-header">
+            <h2>📋 Recent Applications</h2>
+            <a href="#applications" class="see-all" onclick="showPage('applications',document.querySelector('[data-page=applications]'))">View all →</a>
+          </div>
+          <div id="ov_recentApps"><div class="empty-state"><i class="fas fa-file-alt"></i><p>No applications yet. Start applying!</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- JOB BOARD -->
+    <section class="page" id="page-jobs" style="display:none">
+      <div class="page-inner">
+        <div class="page-header-row">
+          <h1 class="page-h1">Job Board</h1>
+          <span class="job-count-tag" id="jobTotalTag">0 jobs</span>
+        </div>
+        <div class="search-filter-bar">
+          <div class="search-wrap"><i class="fas fa-search"></i><input type="text" id="jobSearch" placeholder="Search company, role..." oninput="filterJobs()"/></div>
+          <select class="filter-select" id="roleFilter" onchange="filterJobs()"><option value="">All Roles</option></select>
+          <select class="filter-select" id="companyFilter" onchange="filterJobs()"><option value="">All Companies</option></select>
+          <button class="filter-chip active" id="matchFilter" onclick="toggleMatchFilter(this)">🎯 Best Match</button>
+        </div>
+        <div class="match-legend">
+          <span class="ml-item ml-high">🟢 High match (≥70%)</span>
+          <span class="ml-item ml-med">🟡 Moderate (40–69%)</span>
+          <span class="ml-item ml-low">🔴 Low match (&lt;40%)</span>
+        </div>
+        <div class="jobs-grid" id="jobsGrid">
+          <div class="loading-shimmer"></div><div class="loading-shimmer"></div><div class="loading-shimmer"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- APPLICATIONS -->
+    <section class="page" id="page-applications" style="display:none">
+      <div class="page-inner">
+        <h1 class="page-h1">My Applications</h1>
+        <div class="status-tabs">
+          <button class="stab active" onclick="filterApps('all',this)">All</button>
+          <button class="stab" onclick="filterApps('applied',this)">Applied</button>
+          <button class="stab" onclick="filterApps('in_progress',this)">In Progress</button>
+          <button class="stab" onclick="filterApps('selected',this)">Selected</button>
+          <button class="stab" onclick="filterApps('rejected',this)">Rejected</button>
+        </div>
+        <div id="appsList"><div class="empty-state"><i class="fas fa-file-alt"></i><p>No applications found.</p></div></div>
+      </div>
+    </section>
+
+    <!-- NOTIFICATIONS -->
+    <section class="page" id="page-notifications" style="display:none">
+      <div class="page-inner">
+        <div class="page-header-row">
+          <h1 class="page-h1">Notifications</h1>
+          <button class="btn-outline-sm" onclick="markAllRead()">Mark all read</button>
+        </div>
+        <div id="notifList"><div class="empty-state"><i class="fas fa-bell-slash"></i><p>No notifications yet.</p></div></div>
+      </div>
+    </section>
+
+    <!-- PROFILE -->
+    <section class="page" id="page-profile" style="display:none">
+      <div class="page-inner">
+        <h1 class="page-h1">My Profile</h1>
+        <div class="profile-layout">
+          <div class="profile-card">
+            <div class="profile-avatar" id="profileAvatar">JS</div>
+            <div class="profile-name" id="profileName">John Doe</div>
+            <div class="profile-uni" id="profileUni">University</div>
+            <div class="profile-skills" id="profileSkillsDisp"></div>
+            <button class="btn-edit" onclick="openProfileEdit()"><i class="fas fa-edit"></i> Edit Profile</button>
+          </div>
+          <div class="profile-details">
+            <div class="detail-section">
+              <h3><i class="fas fa-user"></i> Personal Info</h3>
+              <div class="detail-grid">
+                <div class="detail-item"><span class="di-label">Email</span><span class="di-val" id="pd_email">—</span></div>
+                <div class="detail-item"><span class="di-label">Phone</span><span class="di-val" id="pd_phone">—</span></div>
+                <div class="detail-item"><span class="di-label">Location</span><span class="di-val" id="pd_loc">—</span></div>
+                <div class="detail-item"><span class="di-label">Pincode</span><span class="di-val" id="pd_pin">—</span></div>
+              </div>
+            </div>
+            <div class="detail-section">
+              <h3><i class="fas fa-graduation-cap"></i> Academic Info</h3>
+              <div class="detail-grid">
+                <div class="detail-item"><span class="di-label">University</span><span class="di-val" id="pd_uni">—</span></div>
+                <div class="detail-item"><span class="di-label">Status</span><span class="di-val" id="pd_exp">—</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="additional-form-card" id="additionalFormCard">
+          <h3>📝 Complete Your Profile</h3>
+          <p>Add more details to improve job matching.</p>
+          <form onsubmit="saveAdditionalDetails(event)">
+            <div class="form-row">
+              <div class="form-group"><label>Preferred Roles <span class="hint">(comma separated)</span></label><div class="input-wrap"><i class="fas fa-briefcase"></i><input type="text" id="ad_roles" placeholder="e.g. SDE, Data Analyst"/></div></div>
+              <div class="form-group"><label>Interested Companies</label><div class="input-wrap"><i class="fas fa-building"></i><input type="text" id="ad_companies" placeholder="e.g. Google, Infosys"/></div></div>
+            </div>
+            <div class="form-row">
+              <div class="form-group"><label>Status</label><div class="input-wrap"><i class="fas fa-user-graduate"></i><select id="ad_exp"><option value="fresher">Fresher</option><option value="experienced">Experienced</option></select></div></div>
+            </div>
+            <button type="submit" class="btn-submit" style="max-width:250px">Save Details <i class="fas fa-save"></i></button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- JOB DETAIL MODAL -->
+  <div class="modal-overlay" id="jobDetailModal" onclick="closeModalOutside(event,'jobDetailModal')">
+    <div class="modal modal-wide animate-modal" id="jobDetailContent"></div>
+  </div>
+
+  <!-- PROFILE EDIT MODAL -->
+  <div class="modal-overlay" id="profileEditModal" onclick="closeModalOutside(event,'profileEditModal')">
+    <div class="modal animate-modal">
+      <button class="modal-close" onclick="closeModal('profileEditModal')"><i class="fas fa-times"></i></button>
+      <div class="modal-header"><h2>Edit Profile ✏️</h2></div>
+      <form onsubmit="saveProfileEdit(event)" class="auth-form">
+        <div class="form-row">
+          <div class="form-group"><label>First Name</label><div class="input-wrap"><i class="fas fa-user"></i><input type="text" id="ep_fname" required/></div></div>
+          <div class="form-group"><label>Last Name</label><div class="input-wrap"><i class="fas fa-user"></i><input type="text" id="ep_lname" required/></div></div>
+        </div>
+        <div class="form-group"><label>Phone</label><div class="input-wrap"><i class="fas fa-phone"></i><input type="tel" id="ep_phone"/></div></div>
+        <div class="form-group"><label>Location</label><div class="input-wrap"><i class="fas fa-map-marker-alt"></i><input type="text" id="ep_loc"/></div></div>
+        <div class="form-group">
+          <label>Skills <span class="hint">(press Enter)</span></label>
+          <div class="skills-input-wrap" id="ep_skillsWrap">
+            <div class="skills-tags" id="ep_skillsTags"></div>
+            <input type="text" id="ep_skillInput" placeholder="Add skill..." onkeydown="addSkill(event,'ep_skillsTags','ep_skills')"/>
+            <input type="hidden" id="ep_skills" value="[]"/>
+          </div>
+        </div>
+        <button type="submit" class="btn-submit">Save Changes <i class="fas fa-save"></i></button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="script.js"></script>
+  <script>initStudentDashboard();</script>
+</body>
+</html>

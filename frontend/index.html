@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CampusLink — Campus Placement Interface</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body class="landing-body">
+
+  <!-- ===== COMPANY BACKGROUND SLIDESHOW ===== -->
+  <div class="bg-slideshow" id="bgSlideshow">
+    <div class="bg-slide active" style="background-image:url('https://images.unsplash.com/photo-1497366216548-37526070297c?w=1600&q=80')"></div>
+    <div class="bg-slide" style="background-image:url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1600&q=80')"></div>
+    <div class="bg-slide" style="background-image:url('https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=1600&q=80')"></div>
+    <div class="bg-slide" style="background-image:url('https://images.unsplash.com/photo-1560179707-f14e90ef3623?w=1600&q=80')"></div>
+    <div class="bg-slide" style="background-image:url('https://images.unsplash.com/photo-1553877522-43269d4ea984?w=1600&q=80')"></div>
+    <div class="bg-overlay"></div>
+  </div>
+
+  <!-- ===== NEWS TICKER ===== -->
+  <div class="news-ticker" id="newsTicker">
+    <span class="ticker-label"><i class="fas fa-broadcast-tower"></i> LIVE</span>
+    <div class="ticker-track" id="tickerTrack">
+      <span class="ticker-item">🎉 Google is visiting campus — Apply before Aug 30</span>
+      <span class="ticker-item">📢 Microsoft Data Scientist openings — 8 seats, deadline Aug 20</span>
+      <span class="ticker-item">✅ Amazon shortlisted 45 students for Frontend Developer role</span>
+      <span class="ticker-item">🏆 TCS NQT registrations open — 200 openings available</span>
+      <span class="ticker-item">📋 Infosys Systems Engineer drive: 120 openings, apply now</span>
+      <span class="ticker-item">🔔 Wipro Full Stack Developer interviews scheduled for next week</span>
+      <span class="ticker-item">🎓 Placement season 2025–26 officially begins. Login to track your applications!</span>
+    </div>
+  </div>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-brand">
+      <span class="brand-icon">🎓</span>
+      <span class="brand-text">Campus<span class="accent">Link</span></span>
+    </div>
+    <div class="nav-links" id="navLinks">
+      <a href="#home" class="nav-link active">Home</a>
+      <a href="#about" class="nav-link">About</a>
+      <a href="#roles" class="nav-link">Modules</a>
+      <button class="btn-nav" onclick="openModal('loginModal')">Login</button>
+      <button class="btn-nav btn-primary" onclick="openModal('registerModal')">Register</button>
+      <button class="theme-toggle" id="themeToggle" title="Toggle dark mode">
+        <i class="fas fa-moon"></i>
+      </button>
+    </div>
+    <button class="hamburger" id="hamburger" onclick="toggleMobileNav()"><i class="fas fa-bars"></i></button>
+  </nav>
+
+  <!-- Mobile Nav Drawer -->
+  <div class="mobile-nav" id="mobileNav">
+    <a href="#home" class="mob-link" onclick="toggleMobileNav()">Home</a>
+    <a href="#about" class="mob-link" onclick="toggleMobileNav()">About</a>
+    <a href="#roles" class="mob-link" onclick="toggleMobileNav()">Modules</a>
+    <button class="btn-nav" onclick="openModal('loginModal');toggleMobileNav()">Login</button>
+    <button class="btn-nav btn-primary" onclick="openModal('registerModal');toggleMobileNav()">Register</button>
+  </div>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <div class="hero-badge animate-fadeup" style="animation-delay:0.1s">✨ Your Campus. Your Career.</div>
+      <h1 class="hero-title animate-fadeup" style="animation-delay:0.2s">
+        Where Talent Meets<br/><em>Opportunity</em>
+      </h1>
+      <p class="hero-subtitle animate-fadeup" style="animation-delay:0.35s">
+        CampusLink bridges students, recruiters, and placement heads — making campus hiring smarter, faster, and beautifully simple.
+      </p>
+      <div class="hero-cta animate-fadeup" style="animation-delay:0.5s">
+        <button class="btn-hero" onclick="openModal('registerModal')">Get Started Free</button>
+        <a href="#roles" class="btn-hero btn-ghost">Explore Modules</a>
+      </div>
+      <div class="hero-stats animate-fadeup" style="animation-delay:0.65s">
+        <div class="stat-chip"><span class="stat-num" id="heroStudents">2,400+</span><span class="stat-label">Students</span></div>
+        <div class="stat-chip"><span class="stat-num" id="heroRecruiters">180+</span><span class="stat-label">Recruiters</span></div>
+        <div class="stat-chip"><span class="stat-num">94%</span><span class="stat-label">Placement Rate</span></div>
+      </div>
+    </div>
+    <div class="hero-visual animate-fadein" style="animation-delay:0.3s">
+      <div class="floating-card card-job">
+        <div class="fc-icon">🏢</div>
+        <div class="fc-body">
+          <div class="fc-title">Software Engineer</div>
+          <div class="fc-sub">Google · 12 openings</div>
+        </div>
+        <span class="fc-badge">New</span>
+      </div>
+      <div class="floating-card card-match">
+        <div class="fc-icon">🎯</div>
+        <div class="fc-body">
+          <div class="fc-title">Match Score</div>
+          <div class="fc-sub">Your skills match 92%</div>
+        </div>
+        <div class="fc-progress"><div class="fc-bar" style="width:92%"></div></div>
+      </div>
+      <div class="floating-card card-notif">
+        <div class="fc-icon">🔔</div>
+        <div class="fc-body">
+          <div class="fc-title">You're Selected!</div>
+          <div class="fc-sub">Infosys — Round 2 cleared</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ABOUT ===== -->
+  <section class="about-section" id="about">
+    <div class="section-header">
+      <span class="section-tag">Why CampusLink?</span>
+      <h2 class="section-title">Everything placement, one platform</h2>
+      <p class="section-desc">No spreadsheets. No chaos. Just a clean, connected system for everyone involved.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card" style="--c:#FFB7C5">
+        <div class="feat-icon">🚀</div>
+        <h3>Smart Job Matching</h3>
+        <p>Jobs auto-ranked by your skills. No more scrolling through irrelevant listings.</p>
+      </div>
+      <div class="feature-card" style="--c:#B5E8F5">
+        <div class="feat-icon">📊</div>
+        <h3>Real-time Round Status</h3>
+        <p>Recruiters update each round result. Students see pass/fail instantly — no waiting.</p>
+      </div>
+      <div class="feature-card" style="--c:#C8F5C0">
+        <div class="feat-icon">🔍</div>
+        <h3>Powerful Search</h3>
+        <p>Filter jobs by role, company, or skills. Find exactly what you need, fast.</p>
+      </div>
+      <div class="feature-card" style="--c:#E5D4F5">
+        <div class="feat-icon">📈</div>
+        <h3>Live Analytics Dashboard</h3>
+        <p>Placement heads get live charts — accepted/rejected counts always current.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ROLE SELECTION ===== -->
+  <section class="roles-section" id="roles">
+    <div class="section-header">
+      <span class="section-tag">Choose Your Role</span>
+      <h2 class="section-title">One platform, three portals</h2>
+      <p class="section-desc">Select your role to get started with a personalized experience.</p>
+    </div>
+    <div class="roles-grid">
+      <div class="role-card" onclick="selectRole('student')" style="--rc:#FFB7C5;--rcl:#FFF0F3">
+        <div class="role-emoji">🎓</div>
+        <h3>Student</h3>
+        <p>Build your profile, apply to jobs, track your status, and get matched by skills.</p>
+        <ul class="role-features">
+          <li><i class="fas fa-check"></i> Smart job matching</li>
+          <li><i class="fas fa-check"></i> Round-by-round tracking</li>
+          <li><i class="fas fa-check"></i> Live notifications</li>
+        </ul>
+        <button class="role-btn">Register as Student →</button>
+      </div>
+      <div class="role-card featured" onclick="selectRole('recruiter')" style="--rc:#94CEFF;--rcl:#EEF7FF">
+        <div class="role-badge">Most Active</div>
+        <div class="role-emoji">🏢</div>
+        <h3>Recruiter</h3>
+        <p>Post jobs, manage applicants, update round results, and find the best campus talent.</p>
+        <ul class="role-features">
+          <li><i class="fas fa-check"></i> Post & manage jobs</li>
+          <li><i class="fas fa-check"></i> Update round results</li>
+          <li><i class="fas fa-check"></i> Applicant management</li>
+        </ul>
+        <button class="role-btn">Register as Recruiter →</button>
+      </div>
+      <div class="role-card" onclick="selectRole('head')" style="--rc:#C8F5C0;--rcl:#F0FFF4">
+        <div class="role-emoji">🧑‍💼</div>
+        <h3>Placement Head</h3>
+        <p>Get a bird's eye view of the entire placement drive with live analytics.</p>
+        <ul class="role-features">
+          <li><i class="fas fa-check"></i> Real-time analytics</li>
+          <li><i class="fas fa-check"></i> Accept/reject counts</li>
+          <li><i class="fas fa-check"></i> Company & student data</li>
+        </ul>
+        <button class="role-btn">Register as Head →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="nav-brand"><span class="brand-icon">🎓</span><span class="brand-text">Campus<span class="accent">Link</span></span></div>
+      <p style="color:var(--text3);font-size:0.83rem">© 2025 CampusLink. Built for campus placement excellence.</p>
+      <div style="display:flex;gap:16px">
+        <a href="#home" style="color:var(--text3);font-size:0.83rem">Home</a>
+        <a href="#about" style="color:var(--text3);font-size:0.83rem">About</a>
+        <a href="#roles" style="color:var(--text3);font-size:0.83rem">Modules</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== LOGIN MODAL ===== -->
+  <div class="modal-overlay" id="loginModal" onclick="closeModalOutside(event,'loginModal')">
+    <div class="modal animate-modal">
+      <button class="modal-close" onclick="closeModal('loginModal')"><i class="fas fa-times"></i></button>
+      <div class="modal-header">
+        <h2>Welcome Back 👋</h2>
+        <p>Login to continue your placement journey</p>
+      </div>
+      <div class="role-tabs">
+        <button class="rtab active" onclick="switchLoginRole('student',this)">🎓 Student</button>
+        <button class="rtab" onclick="switchLoginRole('recruiter',this)">🏢 Recruiter</button>
+        <button class="rtab" onclick="switchLoginRole('head',this)">🧑‍💼 Head</button>
+      </div>
+      <input type="hidden" id="loginRole" value="student"/>
+      <form class="auth-form" onsubmit="handleLogin(event)">
+        <div id="loginError" class="form-error" style="display:none"></div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <div class="input-wrap"><i class="fas fa-envelope"></i><input type="email" id="loginEmail" placeholder="you@email.com" required/></div>
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <div class="input-wrap"><i class="fas fa-lock"></i><input type="password" id="loginPassword" placeholder="••••••••" required/><button type="button" class="eye-btn" onclick="togglePwd('loginPassword',this)"><i class="fas fa-eye"></i></button></div>
+        </div>
+        <div style="text-align:right;margin-bottom:8px"><a class="forgot-link" onclick="showForgotPassword()">Forgot password?</a></div>
+        <button type="submit" class="btn-submit">Login <i class="fas fa-arrow-right"></i></button>
+        <p class="switch-auth">Don't have an account? <a onclick="switchModal('loginModal','registerModal')">Register</a></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===== REGISTER MODAL ===== -->
+  <div class="modal-overlay" id="registerModal" onclick="closeModalOutside(event,'registerModal')">
+    <div class="modal modal-wide animate-modal">
+      <button class="modal-close" onclick="closeModal('registerModal')"><i class="fas fa-times"></i></button>
+      <div class="modal-header">
+        <h2>Create Account ✨</h2>
+        <p>Join the CampusLink community</p>
+      </div>
+      <div class="role-tabs">
+        <button class="rtab active" onclick="switchRegRole('student',this)">🎓 Student</button>
+        <button class="rtab" onclick="switchRegRole('recruiter',this)">🏢 Recruiter</button>
+        <button class="rtab" onclick="switchRegRole('head',this)">🧑‍💼 Head</button>
+      </div>
+      <div id="regError" class="form-error" style="display:none;margin:0 0 12px"></div>
+
+      <!-- STUDENT REGISTER -->
+      <form class="auth-form reg-form" id="regStudent" onsubmit="handleRegister(event,'student')">
+        <div class="form-row">
+          <div class="form-group"><label>First Name</label><div class="input-wrap"><i class="fas fa-user"></i><input type="text" id="s_fname" placeholder="John" required/></div></div>
+          <div class="form-group"><label>Middle Name</label><div class="input-wrap"><i class="fas fa-user"></i><input type="text" id="s_mname" placeholder="(optional)"/></div></div>
+          <div class="form-group"><label>Last Name</label><div class="input-wrap"><i class="fas fa-user"></i><input type="text" id="s_lname" placeholder="Doe" required/></div></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Email</label><div class="input-wrap"><i class="fas fa-envelope"></i><input type="email" id="s_email" placeholder="john@university.edu" required/></div></div>
+          <div class="form-group"><label>Phone</label><div class="input-wrap"><i class="fas fa-phone"></i><input type="tel" id="s_phone" placeholder="9876543210" required/></div></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Password</label><div class="input-wrap"><i class="fas fa-lock"></i><input type="password" id="s_pwd" placeholder="••••••••" required/><button type="button" class="eye-btn" onclick="togglePwd('s_pwd',this)"><i class="fas fa-eye"></i></button></div><div id="s_pwdMeter" class="pwd-meter"></div></div>
+          <div class="form-group"><label>Confirm Password</label><div class="input-wrap"><i class="fas fa-lock"></i><input type="password" id="s_cpwd" placeholder="••••••••" required/><button type="button" class="eye-btn" onclick="togglePwd('s_cpwd',this)"><i class="fas fa-eye"></i></button></div></div>
+          <div class="form-group"><label>University Name</label><div class="input-wrap"><i class="fas fa-university"></i><input type="text" id="s_uni" placeholder="IIT Hyderabad" required/></div></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Location</label><div class="input-wrap"><i class="fas fa-map-marker-alt"></i><input type="text" id="s_loc" placeholder="Hyderabad, TG" required/></div></div>
+          <div class="form-group"><label>Pincode</label><div class="input-wrap"><i class="fas fa-map-pin"></i><input type="text" id="s_pin" placeholder="500001" required/></div></div>
+        </div>
+        <div class="form-group">
+          <label>Skills <span class="hint">(press Enter to add)</span></label>
+          <div class="skills-input-wrap" id="s_skillsWrap">
+            <div class="skills-tags" id="s_skillsTags"></div>
+            <input type="text" id="s_skillInput" placeholder="e.g. Python, React..." onkeydown="addSkill(event,'s_skillsTags','s_skills')"/>
+            <input type="hidden" id="s_skills" value="[]"/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Resume <span class="hint">(optional)</span></label>
+          <div class="file-upload-wrap">
+            <label class="file-upload-label" for="s_resume">
+              <i class="fas fa-cloud-upload-alt"></i>
+              <span id="s_resumeText">Click to upload PDF resume</span>
+            </label>
+            <input type="file" id="s_resume" accept=".pdf,.doc,.docx" onchange="updateFileName(this,'s_resumeText')"/>
+          </div>
+        </div>
+        <button type="submit" class="btn-submit">Create Student Account <i class="fas fa-arrow-right"></i></button>
+        <p class="switch-auth">Already have an account? <a onclick="switchModal('registerModal','loginModal')">Login</a></p>
+      </form>
+
+      <!-- RECRUITER REGISTER -->
+      <form class="auth-form reg-form" id="regRecruiter" style="display:none" onsubmit="handleRegister(event,'recruiter')">
+        <div class="form-row">
+          <div class="form-group"><label>Full Name</label><div class="input-wrap"><i class="fas fa-user"></i><input type="text" id="r_name" placeholder="Jane Smith" required/></div></div>
+          <div class="form-group"><label>Company Name</label><div class="input-wrap"><i class="fas fa-building"></i><input type="text" id="r_company" placeholder="Google Inc." required/></div></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Email</label><div class="input-wrap"><i class="fas fa-envelope"></i><input type="email" id="r_email" placeholder="recruiter@company.com" required/></div></div>
+          <div class="form-group"><label>Phone</label><div class="input-wrap"><i class="fas fa-phone"></i><input type="tel" id="r_phone" placeholder="9876543210" required/></div></div>
+        </div>
+        <div class="form-group"><label>Password</label><div class="input-wrap"><i class="fas fa-lock"></i><input type="password" id="r_pwd" placeholder="••••••••" required/><button type="button" class="eye-btn" onclick="togglePwd('r_pwd',this)"><i class="fas fa-eye"></i></button></div><div id="r_pwdMeter" class="pwd-meter"></div></div>
+        <div class="form-group"><label>Confirm Password</label><div class="input-wrap"><i class="fas fa-lock"></i><input type="password" id="r_cpwd" placeholder="••••••••" required/><button type="button" class="eye-btn" onclick="togglePwd('r_cpwd',this)"><i class="fas fa-eye"></i></button></div></div>
+        <div class="form-group"><label>Designation</label><div class="input-wrap"><i class="fas fa-briefcase"></i><input type="text" id="r_desig" placeholder="HR Manager" required/></div></div>
+        <button type="submit" class="btn-submit">Create Recruiter Account <i class="fas fa-arrow-right"></i></button>
+        <p class="switch-auth">Already have an account? <a onclick="switchModal('registerModal','loginModal')">Login</a></p>
+      </form>
+
+      <!-- HEAD REGISTER -->
+      <form class="auth-form reg-form" id="regHead" style="display:none" onsubmit="handleRegister(event,'head')">
+        <div class="form-row">
+          <div class="form-group"><label>Full Name</label><div class="input-wrap"><i class="fas fa-user"></i><input type="text" id="h_name" placeholder="Dr. Kumar" required/></div></div>
+          <div class="form-group"><label>Email</label><div class="input-wrap"><i class="fas fa-envelope"></i><input type="email" id="h_email" placeholder="head@university.edu" required/></div></div>
+        </div>
+        <div class="form-group"><label>Password</label><div class="input-wrap"><i class="fas fa-lock"></i><input type="password" id="h_pwd" placeholder="••••••••" required/><button type="button" class="eye-btn" onclick="togglePwd('h_pwd',this)"><i class="fas fa-eye"></i></button></div><div id="h_pwdMeter" class="pwd-meter"></div></div>
+        <div class="form-group"><label>Confirm Password</label><div class="input-wrap"><i class="fas fa-lock"></i><input type="password" id="h_cpwd" placeholder="••••••••" required/><button type="button" class="eye-btn" onclick="togglePwd('h_cpwd',this)"><i class="fas fa-eye"></i></button></div></div>
+        <div class="form-group"><label>Institution</label><div class="input-wrap"><i class="fas fa-university"></i><input type="text" id="h_inst" placeholder="IIT Hyderabad" required/></div></div>
+        <button type="submit" class="btn-submit">Create Head Account <i class="fas fa-arrow-right"></i></button>
+        <p class="switch-auth">Already have an account? <a onclick="switchModal('registerModal','loginModal')">Login</a></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===== FORGOT PASSWORD MODAL ===== -->
+  <div class="modal-overlay" id="forgotModal" onclick="closeModalOutside(event,'forgotModal')">
+    <div class="modal animate-modal">
+      <button class="modal-close" onclick="closeModal('forgotModal')"><i class="fas fa-times"></i></button>
+      <div class="modal-header"><h2>Reset Password 🔑</h2><p>Enter your registered email to reset your password</p></div>
+      <div id="fpStep1" style="display:flex;flex-direction:column;gap:16px">
+        <div id="fpError" class="form-error" style="display:none"></div>
+        <form class="auth-form" onsubmit="handleForgotPassword(event)">
+          <div class="form-group"><label>Email Address</label><div class="input-wrap"><i class="fas fa-envelope"></i><input type="email" id="fp_email" placeholder="your@email.com" required/></div></div>
+          <div class="form-group"><label>Your Role</label><div class="input-wrap"><i class="fas fa-user-tag"></i><select id="fp_role" style="border:none;background:transparent;flex:1;padding:4px;font-size:0.9rem"><option value="student">Student</option><option value="recruiter">Recruiter</option><option value="head">Head</option></select></div></div>
+          <button type="submit" class="btn-submit">Continue <i class="fas fa-arrow-right"></i></button>
+          <p class="switch-auth"><a onclick="switchModal('forgotModal','loginModal')">← Back to Login</a></p>
+        </form>
+      </div>
+      <div id="fpStep2" style="display:none;flex-direction:column;gap:16px">
+        <input type="hidden" id="fp_resetEmail"/><input type="hidden" id="fp_resetRole"/>
+        <div id="fpError2" class="form-error" style="display:none"></div>
+        <form class="auth-form" onsubmit="handleResetPassword(event)">
+          <div class="form-group"><label>New Password</label><div class="input-wrap"><i class="fas fa-lock"></i><input type="password" id="fp_newPwd" placeholder="••••••••" required/><button type="button" class="eye-btn" onclick="togglePwd('fp_newPwd',this)"><i class="fas fa-eye"></i></button></div><div id="fp_pwdMeter" class="pwd-meter"></div></div>
+          <div class="form-group"><label>Confirm New Password</label><div class="input-wrap"><i class="fas fa-lock"></i><input type="password" id="fp_confPwd" placeholder="••••••••" required/><button type="button" class="eye-btn" onclick="togglePwd('fp_confPwd',this)"><i class="fas fa-eye"></i></button></div></div>
+          <button type="submit" class="btn-submit">Reset Password <i class="fas fa-check"></i></button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="script.js"></script>
+  <script>initPasswordMeters(); initBgSlideshow(); initLiveStats();</script>
+</body>
+</html>

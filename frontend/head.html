@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Placement Head Dashboard — CampusLink</title>
+  <link rel="stylesheet" href="styles.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body class="dashboard-body head-theme">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <span class="brand-icon">🧑‍💼</span>
+      <span class="brand-text">Campus<span class="accent">Link</span></span>
+      <button class="sidebar-close" onclick="toggleSidebar()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="sidebar-profile">
+      <div class="avatar head-avatar" id="sideAvatar">PH</div>
+      <div class="sidebar-user-info">
+        <div class="sidebar-username" id="sideUsername">Placement Head</div>
+        <div class="sidebar-role-badge head-badge">Head</div>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="#overview" class="snav-item active" data-page="overview" onclick="showPage('overview',this)"><i class="fas fa-chart-pie"></i><span>Analytics</span></a>
+      <a href="#students" class="snav-item" data-page="students" onclick="showPage('students',this)"><i class="fas fa-user-graduate"></i><span>Students</span></a>
+      <a href="#companies" class="snav-item" data-page="companies" onclick="showPage('companies',this)"><i class="fas fa-building"></i><span>Companies</span></a>
+      <a href="#jobs" class="snav-item" data-page="jobs" onclick="showPage('jobs',this)"><i class="fas fa-briefcase"></i><span>All Jobs</span></a>
+    </nav>
+    <div class="sidebar-footer">
+      <button class="theme-toggle sidebar-theme" id="dashThemeToggle"><i class="fas fa-moon"></i></button>
+      <button class="logout-btn" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+    </div>
+  </aside>
+
+  <div class="main-wrapper" id="mainWrapper">
+    <!-- LIVE TICKER -->
+    <div class="dash-ticker" id="dashTicker">
+      <span class="ticker-label"><i class="fas fa-broadcast-tower"></i> LIVE UPDATES</span>
+      <div class="ticker-track" id="dashTickerTrack">
+        <span class="ticker-item">Loading placement updates...</span>
+      </div>
+    </div>
+
+    <header class="topbar" style="top:36px">
+      <button class="menu-btn" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+      <div class="topbar-title" id="topbarTitle">Analytics Dashboard</div>
+      <div class="topbar-right">
+        <!-- Live accepted/rejected counter -->
+        <div class="live-counter-bar">
+          <span class="lc-accept"><i class="fas fa-check-circle"></i> <span id="topAccepted">0</span> Selected</span>
+          <span class="lc-reject"><i class="fas fa-times-circle"></i> <span id="topRejected">0</span> Rejected</span>
+        </div>
+        <div class="topbar-avatar head-avatar" id="topAvatar">PH</div>
+      </div>
+    </header>
+
+    <!-- ANALYTICS OVERVIEW -->
+    <section class="page active" id="page-overview">
+      <div class="page-inner">
+        <div class="welcome-banner head-banner">
+          <div>
+            <h1 class="welcome-title">Placement Analytics 📊</h1>
+            <p class="welcome-sub">Real-time overview of your campus placement drive.</p>
+          </div>
+          <div class="welcome-img">📈</div>
+        </div>
+
+        <!-- Live Accept/Reject Summary -->
+        <div class="accept-reject-banner">
+          <div class="arb-card arb-accept">
+            <div class="arb-icon">✅</div>
+            <div class="arb-data">
+              <div class="arb-num" id="ph_totalAccepted">0</div>
+              <div class="arb-label">Total Accepted (Selected)</div>
+            </div>
+          </div>
+          <div class="arb-card arb-reject">
+            <div class="arb-icon">❌</div>
+            <div class="arb-data">
+              <div class="arb-num" id="ph_totalRejected">0</div>
+              <div class="arb-label">Total Rejected</div>
+            </div>
+          </div>
+          <div class="arb-card arb-progress">
+            <div class="arb-icon">⏳</div>
+            <div class="arb-data">
+              <div class="arb-num" id="ph_totalInProgress">0</div>
+              <div class="arb-label">In Progress</div>
+            </div>
+          </div>
+          <div class="arb-card arb-pending">
+            <div class="arb-icon">📋</div>
+            <div class="arb-data">
+              <div class="arb-num" id="ph_totalApplied">0</div>
+              <div class="arb-label">Pending Review</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card" style="--sc:#B5E8F5"><div class="sc-icon">🎓</div><div class="sc-data"><div class="sc-num" id="ph_students">0</div><div class="sc-label">Total Students</div></div></div>
+          <div class="stat-card" style="--sc:#C8F5C0"><div class="sc-icon">✅</div><div class="sc-data"><div class="sc-num" id="ph_placed">0</div><div class="sc-label">Students Placed</div></div></div>
+          <div class="stat-card" style="--sc:#FFB7C5"><div class="sc-icon">🏢</div><div class="sc-data"><div class="sc-num" id="ph_companies">0</div><div class="sc-label">Companies</div></div></div>
+          <div class="stat-card" style="--sc:#E5D4F5"><div class="sc-icon">💼</div><div class="sc-data"><div class="sc-num" id="ph_jobs">0</div><div class="sc-label">Active Jobs</div></div></div>
+        </div>
+
+        <div class="analytics-grid">
+          <div class="analytics-card ac-big">
+            <h3>📈 Placement Progress</h3>
+            <div class="placement-donut-wrap">
+              <div class="placement-donut" id="placementDonut">
+                <div class="donut-text"><span class="donut-pct" id="donutPct">0%</span><span class="donut-label">Placed</span></div>
+              </div>
+            </div>
+            <div class="progress-legend">
+              <div class="pl-item"><span class="pl-dot" style="background:#C8F5C0"></span>Selected <strong id="ph_placedLeg">0</strong></div>
+              <div class="pl-item"><span class="pl-dot" style="background:#FFD4DA"></span>In Progress <strong id="ph_inProgressLeg">0</strong></div>
+              <div class="pl-item"><span class="pl-dot" style="background:#FFB7B7"></span>Rejected <strong id="ph_rejectedLeg">0</strong></div>
+              <div class="pl-item"><span class="pl-dot" style="background:#E8E8E8"></span>Not Applied <strong id="ph_notAppliedLeg">0</strong></div>
+            </div>
+          </div>
+
+          <div class="analytics-card">
+            <h3>🏆 Top Recruiting Companies</h3>
+            <div id="topCompaniesChart" class="bar-chart-wrap"></div>
+          </div>
+
+          <div class="analytics-card">
+            <h3>📊 Applications by Status</h3>
+            <div id="statusChart" class="status-chart-wrap"></div>
+          </div>
+        </div>
+
+        <div class="section-block">
+          <h3>🔥 Most In-Demand Skills</h3>
+          <div class="skills-demand" id="skillsDemand"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STUDENTS TABLE -->
+    <section class="page" id="page-students" style="display:none">
+      <div class="page-inner">
+        <div class="page-header-row">
+          <h1 class="page-h1">Student Directory</h1>
+          <div class="search-wrap inline-search"><i class="fas fa-search"></i><input type="text" id="studentSearch" placeholder="Search students..." oninput="filterStudentTable()"/></div>
+        </div>
+        <div class="status-tabs">
+          <button class="stab active" onclick="filterStudentsByStatus('all',this)">All</button>
+          <button class="stab" onclick="filterStudentsByStatus('selected',this)">Selected</button>
+          <button class="stab" onclick="filterStudentsByStatus('in_progress',this)">In Progress</button>
+          <button class="stab" onclick="filterStudentsByStatus('applied',this)">Applied</button>
+          <button class="stab" onclick="filterStudentsByStatus('rejected',this)">Rejected</button>
+          <button class="stab" onclick="filterStudentsByStatus('none',this)">Not Applied</button>
+        </div>
+        <div class="applicants-table-wrap">
+          <table class="applicants-table" id="studentsTable">
+            <thead><tr><th>Student</th><th>University</th><th>Skills</th><th>Applications</th><th>Accepted</th><th>Rejected</th><th>Best Status</th></tr></thead>
+            <tbody id="studentsBody"></tbody>
+          </table>
+          <div class="empty-state" id="studentsEmpty" style="display:none"><i class="fas fa-user-graduate"></i><p>No students registered.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPANIES -->
+    <section class="page" id="page-companies" style="display:none">
+      <div class="page-inner">
+        <h1 class="page-h1">Visiting Companies</h1>
+        <div class="companies-grid" id="companiesGrid"><div class="empty-state"><i class="fas fa-building"></i><p>No companies registered yet.</p></div></div>
+      </div>
+    </section>
+
+    <!-- ALL JOBS -->
+    <section class="page" id="page-jobs" style="display:none">
+      <div class="page-inner">
+        <h1 class="page-h1">All Job Listings</h1>
+        <div class="jobs-grid" id="headJobsGrid"><div class="empty-state"><i class="fas fa-briefcase"></i><p>No jobs posted yet.</p></div></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="script.js"></script>
+  <script>initHeadDashboard(); startHeadAutoRefresh();</script>
+</body>
+</html>

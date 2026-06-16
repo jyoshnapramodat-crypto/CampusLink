@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Recruiter Dashboard — CampusLink</title>
+  <link rel="stylesheet" href="styles.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body class="dashboard-body recruiter-theme">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <span class="brand-icon">🏢</span>
+      <span class="brand-text">Campus<span class="accent">Link</span></span>
+      <button class="sidebar-close" onclick="toggleSidebar()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="sidebar-profile">
+      <div class="avatar rec-avatar" id="sideAvatar">RC</div>
+      <div class="sidebar-user-info">
+        <div class="sidebar-username" id="sideUsername">Recruiter</div>
+        <div class="sidebar-role-badge recruiter-badge">Recruiter</div>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="#overview" class="snav-item active" data-page="overview" onclick="showPage('overview',this)"><i class="fas fa-home"></i><span>Overview</span></a>
+      <a href="#postjob" class="snav-item" data-page="postjob" onclick="showPage('postjob',this)"><i class="fas fa-plus-circle"></i><span>Post a Job</span></a>
+      <a href="#myjobs" class="snav-item" data-page="myjobs" onclick="showPage('myjobs',this)"><i class="fas fa-list-alt"></i><span>My Postings</span></a>
+      <a href="#applications" class="snav-item" data-page="applications" onclick="showPage('applications',this)"><i class="fas fa-users"></i><span>Applications</span><span class="nav-badge" id="appCountBadge">0</span></a>
+    </nav>
+    <div class="sidebar-footer">
+      <button class="theme-toggle sidebar-theme" id="dashThemeToggle"><i class="fas fa-moon"></i></button>
+      <button class="logout-btn" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+    </div>
+  </aside>
+
+  <div class="main-wrapper" id="mainWrapper">
+    <!-- LIVE TICKER -->
+    <div class="dash-ticker" id="dashTicker">
+      <span class="ticker-label"><i class="fas fa-broadcast-tower"></i> CAMPUS UPDATES</span>
+      <div class="ticker-track" id="dashTickerTrack">
+        <span class="ticker-item">Loading updates...</span>
+      </div>
+    </div>
+
+    <header class="topbar" style="top:36px">
+      <button class="menu-btn" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+      <div class="topbar-title" id="topbarTitle">Overview</div>
+      <div class="topbar-right">
+        <div class="topbar-avatar rec-avatar" id="topAvatar">RC</div>
+      </div>
+    </header>
+
+    <!-- OVERVIEW -->
+    <section class="page active" id="page-overview">
+      <div class="page-inner">
+        <div class="welcome-banner recruiter-banner">
+          <div>
+            <h1 class="welcome-title">Welcome back, <span id="welcomeName">Recruiter</span>! 🏢</h1>
+            <p class="welcome-sub">Manage your job postings and find the best campus talent.</p>
+          </div>
+          <div class="welcome-img">💼</div>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card" style="--sc:#B5E8F5"><div class="sc-icon">📋</div><div class="sc-data"><div class="sc-num" id="rc_postedJobs">0</div><div class="sc-label">Jobs Posted</div></div></div>
+          <div class="stat-card" style="--sc:#C8F5C0"><div class="sc-icon">👥</div><div class="sc-data"><div class="sc-num" id="rc_totalApps">0</div><div class="sc-label">Total Applicants</div></div></div>
+          <div class="stat-card" style="--sc:#FFB7C5"><div class="sc-icon">✅</div><div class="sc-data"><div class="sc-num" id="rc_selected">0</div><div class="sc-label">Selected</div></div></div>
+          <div class="stat-card" style="--sc:#E5D4F5"><div class="sc-icon">⏳</div><div class="sc-data"><div class="sc-num" id="rc_pending">0</div><div class="sc-label">Pending Review</div></div></div>
+        </div>
+        <div class="section-block">
+          <div class="sb-header"><h2>📋 Recent Postings</h2><a href="#myjobs" class="see-all" onclick="showPage('myjobs',document.querySelector('[data-page=myjobs]'))">View all →</a></div>
+          <div id="rc_recentJobs"><div class="empty-state"><i class="fas fa-briefcase"></i><p>No jobs posted yet.</p></div></div>
+        </div>
+        <div class="section-block">
+          <div class="sb-header"><h2>🔔 Recent Applications</h2><a href="#applications" class="see-all" onclick="showPage('applications',document.querySelector('[data-page=applications]'))">View all →</a></div>
+          <div id="rc_recentApps"><div class="empty-state"><i class="fas fa-users"></i><p>No applications yet.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- POST JOB -->
+    <section class="page" id="page-postjob" style="display:none">
+      <div class="page-inner">
+        <h1 class="page-h1">Post a New Job</h1>
+        <div class="form-card">
+          <form onsubmit="postJob(event)" id="postJobForm">
+            <div class="form-row">
+              <div class="form-group"><label>Company Name</label><div class="input-wrap"><i class="fas fa-building"></i><input type="text" id="j_company" required placeholder="e.g. Google"/></div></div>
+              <div class="form-group"><label>Job Role</label><div class="input-wrap"><i class="fas fa-briefcase"></i><input type="text" id="j_role" required placeholder="e.g. Software Engineer"/></div></div>
+            </div>
+            <div class="form-row">
+              <div class="form-group"><label>Number of Openings</label><div class="input-wrap"><i class="fas fa-users"></i><input type="number" id="j_openings" min="1" required placeholder="10"/></div></div>
+              <div class="form-group"><label>Application Deadline</label><div class="input-wrap"><i class="fas fa-calendar"></i><input type="date" id="j_deadline" required/></div></div>
+            </div>
+            <div class="form-row">
+              <div class="form-group"><label>Package (LPA)</label><div class="input-wrap"><i class="fas fa-rupee-sign"></i><input type="text" id="j_package" placeholder="e.g. 12 LPA"/></div></div>
+              <div class="form-group"><label>Location</label><div class="input-wrap"><i class="fas fa-map-marker-alt"></i><input type="text" id="j_loc" placeholder="e.g. Hyderabad / Remote"/></div></div>
+            </div>
+            <div class="form-group">
+              <label>Required Skills <span class="hint">(press Enter)</span></label>
+              <div class="skills-input-wrap" id="j_skillsWrap">
+                <div class="skills-tags" id="j_skillsTags"></div>
+                <input type="text" id="j_skillInput" placeholder="e.g. Python, React..." onkeydown="addSkill(event,'j_skillsTags','j_skills')"/>
+                <input type="hidden" id="j_skills" value="[]"/>
+              </div>
+            </div>
+            <div class="form-group"><label>Eligibility Criteria</label><div class="input-wrap"><i class="fas fa-check-circle"></i><input type="text" id="j_eligibility" placeholder="e.g. 7.5 CGPA, No active backlogs"/></div></div>
+            <div class="form-group">
+              <label>Number of Rounds</label>
+              <div class="input-wrap"><i class="fas fa-list-ol"></i><input type="number" id="j_rounds" min="1" max="10" value="3" oninput="generateRoundInputs(this.value)"/></div>
+            </div>
+            <div id="roundsContainer" class="rounds-container"></div>
+            <div class="form-group"><label>Job Description</label><textarea id="j_desc" rows="4" placeholder="Describe the role, responsibilities, and requirements..."></textarea></div>
+            <button type="submit" class="btn-submit">Post Job <i class="fas fa-paper-plane"></i></button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- MY POSTINGS -->
+    <section class="page" id="page-myjobs" style="display:none">
+      <div class="page-inner">
+        <div class="page-header-row">
+          <h1 class="page-h1">My Job Postings</h1>
+          <button class="btn-outline-sm" onclick="showPage('postjob',document.querySelector('[data-page=postjob]'))"><i class="fas fa-plus"></i> New Post</button>
+        </div>
+        <div class="jobs-grid" id="myJobsGrid"><div class="empty-state"><i class="fas fa-briefcase"></i><p>No jobs posted yet.</p></div></div>
+      </div>
+    </section>
+
+    <!-- APPLICATIONS WITH ROUND RESULT BUTTONS -->
+    <section class="page" id="page-applications" style="display:none">
+      <div class="page-inner">
+        <h1 class="page-h1">Applications</h1>
+        <div class="search-filter-bar">
+          <div class="search-wrap"><i class="fas fa-search"></i><input type="text" id="appSearch" placeholder="Search by name, job..." oninput="filterRecruiterApps()"/></div>
+          <select class="filter-select" id="appJobFilter" onchange="filterRecruiterApps()"><option value="">All Jobs</option></select>
+          <select class="filter-select" id="appStatusFilter" onchange="filterRecruiterApps()">
+            <option value="">All Status</option>
+            <option value="applied">Applied</option>
+            <option value="in_progress">In Progress</option>
+            <option value="selected">Selected</option>
+            <option value="rejected">Rejected</option>
+          </select>
+        </div>
+        <div class="applicants-table-wrap">
+          <table class="applicants-table" id="applicantsTable">
+            <thead><tr><th>Student</th><th>Job Role</th><th>Company</th><th>Current Round</th><th>Status</th><th>Applied</th><th>Round Result</th></tr></thead>
+            <tbody id="applicantsBody"></tbody>
+          </table>
+          <div class="empty-state" id="appsEmpty" style="display:none"><i class="fas fa-users"></i><p>No applications yet.</p></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="script.js"></script>
+  <script>initRecruiterDashboard();</script>
+</body>
+</html>
