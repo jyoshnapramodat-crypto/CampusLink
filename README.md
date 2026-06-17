@@ -10,7 +10,7 @@ CampusLink simplifies placement activities by providing job posting, application
 
 Production URL:
 
-https://campuslink-improved.onrender.com
+https://campuslink-e6vl.onrender.com/
 
 > Deployed using Render Web Service + MongoDB Atlas.
 
